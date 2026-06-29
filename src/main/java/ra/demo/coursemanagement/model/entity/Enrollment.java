@@ -5,6 +5,9 @@ public class Enrollment {
     private String studentName;
     private Long courseId;
 
+    public Enrollment() {
+    }
+
     public Enrollment(Long id, String studentName, Long courseId) {
         this.id = id;
         this.studentName = studentName;

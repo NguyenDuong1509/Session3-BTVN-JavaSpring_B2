@@ -6,6 +6,9 @@ public class Course {
     private String status;
     private Long instructorId;
 
+    public Course() {
+    }
+
     public Course(Long id, String title, String status, Long instructorId) {
         this.id = id;
         this.title = title;

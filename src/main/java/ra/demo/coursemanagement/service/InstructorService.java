@@ -2,7 +2,10 @@ package ra.demo.coursemanagement.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import ra.demo.coursemanagement.model.entity.Instructor;
 import ra.demo.coursemanagement.repository.InstructorRepository;
+
+import java.util.List;
 
 @Service
 public class InstructorService {
@@ -11,5 +14,29 @@ public class InstructorService {
     @Autowired
     public InstructorService(InstructorRepository instructorRepository) {
         this.instructorRepository = instructorRepository;
+    }
+
+    public List<Instructor> getAllInstructors() {
+        return instructorRepository.findAll();
+    }
+
+    public Instructor getInstructorById(Long id) {
+        return instructorRepository.findById(id);
+    }
+
+    public Instructor createInstructor(Instructor instructor) {
+        return instructorRepository.create(instructor);
+    }
+
+    public Instructor updateInstructor(Long id, Instructor instructor) {
+        return instructorRepository.update(id, instructor);
+    }
+
+    public Instructor deleteInstructorById(Long id) {
+        Instructor instructor = instructorRepository.findById(id);
+        if (instructor != null) {
+            instructorRepository.deleteById(id);
+        }
+        return instructor;
     }
 }
